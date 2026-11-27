@@ -1,0 +1,6 @@
+-r requirements.txt
+# Apenas para gerar o notebook (gerar_notebook.py):
+nbformat
+# Apenas para `gerar_notebook.py --executar` (salvar as saídas no notebook):
+nbclient
+ipykernel

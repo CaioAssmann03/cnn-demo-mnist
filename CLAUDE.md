@@ -10,16 +10,19 @@ conhecimento avançado de IA. A prioridade é **clareza didática**, não desemp
 |---|---|
 | `cnn_demo.py` | **Fonte da verdade.** Células marcadas com `# %%` (código) e `# %% [markdown]` (texto). Roda no VS Code ("Run Cell") ou como script. |
 | `cnn_demo.ipynb` | **Gerado** a partir do `.py` (compatível com Jupyter e Google Colab). Não editar à mão. |
-| `gerar_notebook.py` | Converte `cnn_demo.py` em `cnn_demo.ipynb`. |
+| `gerar_notebook.py` | Converte `cnn_demo.py` em `cnn_demo.ipynb`. Com `--executar`, roda e salva as saídas. |
 | `ROTEIRO_APRESENTACAO.md` | Roteiro falado de 3 a 5 minutos, célula por célula. |
-| `requirements.txt` | Dependências. |
+| `README.md` | Apresentação do repositório (com botão do Colab). |
+| `requirements.txt` | Dependências para rodar a demo. |
+| `requirements-dev.txt` | Extras só para gerar o notebook (`nbformat`, `nbclient`, `ipykernel`). |
 
 ## Como executar
 
 ```bash
 pip install -r requirements.txt
 python cnn_demo.py              # abre uma janela do Matplotlib por figura
-python gerar_notebook.py        # regenera o .ipynb após editar o .py
+python gerar_notebook.py        # regenera o .ipynb após editar o .py (requer requirements-dev.txt)
+python gerar_notebook.py --executar   # idem, mas executa e salva as saídas no notebook
 ```
 
 Teste sem interface gráfica (útil para verificar erros): `MPLBACKEND=Agg python cnn_demo.py`.
